@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- ... existing head content ... -->
+  <script>
+    function createTradingViewContainer(symbol) {
+      const container = document.createElement('div');
+      container.id = 'tradingview-' + symbol;
+      container.style.width = '100%';
+      container.style.height = '100%';
+      
+      const script = document.createElement('script');
+      script.src = 'https://s3.tradingview.com/tv.js';
+      script.async = true;
+      script.onload = function() {
+        new TradingView.widget({
+          "autosize": true,
+          "symbol": "BINANCE:" + symbol,
+          "container_id": container.id,
+          // ... other TradingView config
+        });
+      };
+      
+      document.body.appendChild(container);
+      document.body.appendChild(script);
+    }
+  </script>
+</head>
+<body>
+  <script src="main.dart.js" type="application/javascript"></script>
+  <script>
+    // Initialize your Flutter app
+    window.addEventListener('load', function() {
+      _flutter.loader.loadEntrypoint({
+        serviceWorker: {
+          serviceWorkerVersion: serviceWorkerVersion,
+        },
+        onEntrypointLoaded: async function(engineInitializer) {
+          const appRunner = await engineInitializer.initializeEngine();
+          await appRunner.runApp();
+          
+          // Create TradingView container after Flutter app loads
+          createTradingViewContainer('BTCUSDT');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
